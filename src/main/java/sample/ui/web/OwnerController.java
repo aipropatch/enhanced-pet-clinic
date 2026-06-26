@@ -49,8 +49,11 @@ import sample.ui.service.ClinicService;
 @RequestMapping(value = "/owners")
 public class OwnerController {
 
-	@Autowired
-	private ClinicService clinicService;
+	public OwnerController(ClinicService clinicService) {
+		this.clinicService = clinicService;
+	}
+
+	private final ClinicService clinicService;
 
 	@InitBinder
 	public void setAllowedFields(WebDataBinder dataBinder) {
