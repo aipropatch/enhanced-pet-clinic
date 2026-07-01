@@ -38,8 +38,11 @@ import sample.ui.service.ClinicService;
 @Slf4j
 public class VetController {
 
-	@Autowired
-	private ClinicService clinicService;
+	private final ClinicService clinicService;
+
+	public VetController(ClinicService clinicService) {
+		this.clinicService = clinicService;
+	}
 
 	@RequestMapping(method = RequestMethod.GET)
 	public ModelAndView showVets(Model model) {
