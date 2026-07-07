@@ -53,8 +53,11 @@ public class ClinicServiceImpl implements ClinicService {
 	@Autowired
 	private PetRepository petRepository;
 
-	@Autowired
-	private PetTypeRepository petTypeRepository;
+private final PetTypeRepository petTypeRepository;
+
+public ClinicServiceImpl(PetTypeRepository petTypeRepository) {
+	this.petTypeRepository = petTypeRepository;
+}
 
 	@Autowired
 	private VetRepository vetRepository;
