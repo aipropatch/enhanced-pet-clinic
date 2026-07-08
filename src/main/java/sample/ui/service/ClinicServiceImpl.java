@@ -50,29 +50,28 @@ import sample.ui.repository.VisitRepository;
 @Service("clinicService")
 public class ClinicServiceImpl implements ClinicService {
 
-	@Autowired
-	private PetRepository petRepository;
+	private final PetRepository petRepository;
+	private final PetTypeRepository petTypeRepository;
+	private final VetRepository vetRepository;
+	private final OwnerRepository ownerRepository;
+	private final VisitRepository visitRepository;
+	private final MessageRepository messageRepository;
+	private final UserRepository userRepository;
+	private final AuthorityRepository authorityRepository;
 
 	@Autowired
-	private PetTypeRepository petTypeRepository;
-
-	@Autowired
-	private VetRepository vetRepository;
-
-	@Autowired
-	private OwnerRepository ownerRepository;
-
-	@Autowired
-	private VisitRepository visitRepository;
-
-	@Autowired
-	private MessageRepository messageRepository;
-
-	@Autowired
-	private UserRepository userRepository;
-
-	@Autowired
-	private AuthorityRepository authorityRepository;
+	public ClinicServiceImpl(PetRepository petRepository, PetTypeRepository petTypeRepository,
+			VetRepository vetRepository, OwnerRepository ownerRepository, VisitRepository visitRepository,
+			MessageRepository messageRepository, UserRepository userRepository, AuthorityRepository authorityRepository) {
+		this.petRepository = petRepository;
+		this.petTypeRepository = petTypeRepository;
+		this.vetRepository = vetRepository;
+		this.ownerRepository = ownerRepository;
+		this.visitRepository = visitRepository;
+		this.messageRepository = messageRepository;
+		this.userRepository = userRepository;
+		this.authorityRepository = authorityRepository;
+	}
 
 	@Override
 	@Transactional(readOnly = true)
