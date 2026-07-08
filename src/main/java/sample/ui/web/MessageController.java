@@ -41,8 +41,11 @@ import sample.ui.repository.MessageRepository;
 @RequestMapping("/messages")
 public class MessageController {
 
-	@Autowired
-	private MessageRepository messageRepository;
+	private final MessageRepository messageRepository;
+
+	public MessageController(MessageRepository messageRepository) {
+		this.messageRepository = messageRepository;
+	}
 
 	@RequestMapping
 	public String list(Model model) {
