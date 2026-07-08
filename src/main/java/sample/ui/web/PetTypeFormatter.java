@@ -45,8 +45,11 @@ import sample.ui.service.ClinicService;
  */
 public class PetTypeFormatter implements Formatter<PetType> {
 
-	@Autowired
-	private ClinicService clinicService;
+	private final ClinicService clinicService;
+
+	public PetTypeFormatter(ClinicService clinicService) {
+		this.clinicService = clinicService;
+	}
 
 	@Override
 	public String print(PetType petType, Locale locale) {
