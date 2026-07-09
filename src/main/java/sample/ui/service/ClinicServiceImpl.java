@@ -56,8 +56,18 @@ public class ClinicServiceImpl implements ClinicService {
 	@Autowired
 	private PetTypeRepository petTypeRepository;
 
-	@Autowired
-	private VetRepository vetRepository;
+	private final VetRepository vetRepository;
+
+	public ClinicServiceImpl(PetRepository petRepository, PetTypeRepository petTypeRepository, VetRepository vetRepository, OwnerRepository ownerRepository, VisitRepository visitRepository, MessageRepository messageRepository, UserRepository userRepository, AuthorityRepository authorityRepository) {
+		this.petRepository = petRepository;
+		this.petTypeRepository = petTypeRepository;
+		this.vetRepository = vetRepository;
+		this.ownerRepository = ownerRepository;
+		this.visitRepository = visitRepository;
+		this.messageRepository = messageRepository;
+		this.userRepository = userRepository;
+		this.authorityRepository = authorityRepository;
+	}
 
 	@Autowired
 	private OwnerRepository ownerRepository;
