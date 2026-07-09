@@ -43,11 +43,13 @@ import sample.ui.view.XmlViewResolver;
 @Configuration
 public class WebMvcConfig extends WebMvcConfigurerAdapter {
 
-	@Autowired
-	private WebFlowConfig webFlowConfig;
+	private final WebFlowConfig webFlowConfig;
+	private final SpringTemplateEngine springTemplateEngine;
 
-	@Autowired
-	private SpringTemplateEngine springTemplateEngine;
+	public WebMvcConfig(WebFlowConfig webFlowConfig, SpringTemplateEngine springTemplateEngine) {
+		this.webFlowConfig = webFlowConfig;
+		this.springTemplateEngine = springTemplateEngine;
+	}
 
 	@Override
 	public void addViewControllers(ViewControllerRegistry registry) {
