@@ -47,8 +47,11 @@ import sample.ui.service.ClinicService;
 @SessionAttributes("pet")
 public class PetController {
 
-	@Autowired
-	private ClinicService clinicService;
+	private final ClinicService clinicService;
+
+	public PetController(ClinicService clinicService) {
+		this.clinicService = clinicService;
+	}
 
 	@ModelAttribute("types")
 	public Collection<PetType> populatePetTypes() {
